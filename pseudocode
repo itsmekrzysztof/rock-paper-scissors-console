@@ -1,0 +1,13 @@
+when FUNCTION getComputerChoice is activated
+    SET random_number to a random number between 0 and 2
+    IF random_number = 0
+        RETURN "Rock"
+    ELSE IF random_number = 1
+        RETURN "Paper"
+    ELSE
+        RETURN "Scissors"
+END FUNCTION
+
+
+
+
