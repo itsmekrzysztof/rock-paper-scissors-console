@@ -1,6 +1,3 @@
-let humanScore = 0;
-let computerScore = 0;
-
 function getComputerChoice() {
     randomNumber = Math.round(Math.random() * 2);
     switch(randomNumber) {
@@ -18,34 +15,61 @@ function getHumanChoice() {
     return humanChoice;
 }
 
-function playRound(computer, human) {
+function playRound(computer, human, computerScore, humanScore) {
     human = human.toLowerCase();
 
     if (human === "rock" && computer === "scissors") {
-        return "You win! Rock beats scissors";
+        humanScore += 1;
+        alert( "You win! Rock beats scissors");
     }
     else if (human === "paper" && computer === "rock") {
-        return "You win! Paper beats rock";
+        humanScore += 1;
+        alert( "You win! Paper beats rock");
     }
     else if (human === "scissors" && computer === "paper") {
-        return "You win! Scissors beats paper";
+        humanScore += 1;
+        alert( "You win! Scissors beats paper");
     }
     else if (computer === "rock" && human === "scissors")
     {
-        return "You lose! Rock beats scissors";
+        computerScore += 1;
+        alert( "You lose! Rock beats scissors");
     }
     else if (computer === "paper" && human === "rock") {
-        return "You lose! Paper beats rock";
+        computerScore += 1;
+        alert("You lose! Paper beats rock");
     }
     else if (computer === "scissors" && human === "paper") {
-        return "You lose! Scissors beats paper";
+        computerScore += 1;
+        alert("You lose! Scissors beats paper");
     }
     else {
-        return "It's a tie!";
+        alert( "It's a tie!");
     }
 }
 
-let computer = getComputerChoice();
-let human = getHumanChoice();
+function playGame() {
+    let humanScore = 0;
+    let computerScore = 0;
+    let i = 0;
+    
+    while (i < 5)
+    {
+    let computer = getComputerChoice();
+    let human = getHumanChoice();
+    playRound(computer, human, humanScore, computerScore);
+    i++;
+    }
+    if (humanScore > computerScore) {
+        alert("Game ended, human wins.");
+    }
+    else if (computerScore > humanScore) {
+        alert("Game ended, computer wins.");
+    }
+    else {
+        alert("Game ended, It's a tie.");
+    }
+}
 
-console.log(playRound(computer, human));
+playGame();
+

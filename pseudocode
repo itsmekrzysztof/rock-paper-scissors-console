@@ -1,5 +1,5 @@
 when FUNCTION getComputerChoice is activated
-    SET random_number to a random number between 0 and 2
+    SET random_number to a random rounded number between 0 and 2
     IF random_number = 0
         RETURN "Rock"
     ELSE IF random_number = 1
@@ -9,5 +9,28 @@ when FUNCTION getComputerChoice is activated
 END FUNCTION
 
 
+// Logic for getHumanChoice()
 
+INPUT human_choice prompt
+RETURN human_choice prompt
+
+
+
+// Logic for playRound(computer, human)
+
+    SET human to case insensitive
+    IF human = "Rock" AND computer = "Scissors"
+        RETURN "You win! Rock beats Scissors"
+    ELSE IF human = "Paper" AND computer = "Rock"
+        RETURN "You win! Paper beats rock"
+    ELSE IF human = "Scissors" AND computer = "Paper"
+        RETURN "You win! Scissors beat paper"
+    ELSE
+        RETURN "You Lose"
+    END IF
+
+
+Write a logic to play entire game
+
+// Logic for playGame
 
